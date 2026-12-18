@@ -1,0 +1,39 @@
+{
+  "name": "@peakoshi/sqlite-backup-drill",
+  "version": "0.1.0",
+  "description": "Snapshot SQLite databases with VACUUM INTO and rehearse restores in scratch space.",
+  "author": "Peakoshi",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peakoshi/sqlite-backup-drill.git"
+  },
+  "homepage": "https://github.com/peakoshi/sqlite-backup-drill#readme",
+  "bugs": {
+    "url": "https://github.com/peakoshi/sqlite-backup-drill/issues"
+  },
+  "keywords": [
+    "sqlite",
+    "backup",
+    "restore",
+    "verification",
+    "drill",
+    "cli",
+    "nodejs",
+    "zero-dependencies"
+  ],
+  "type": "module",
+  "bin": {
+    "sqlite-backup-drill": "./bin/sqlite-backup-drill.mjs"
+  },
+  "files": ["bin/", "src/"],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -14,7 +14,17 @@ Take a consistent SQLite snapshot with `VACUUM INTO` and rehearse recovering it 
 
 A snapshot of a database whose `orders` table is empty passes `PRAGMA integrity_check` and `PRAGMA foreign_key_check` (`ok: true`, exit `0`). Adding an application rule that asserts expected rows turns that same snapshot into a failed drill (`ok: false`, exit `1`) before you ever rely on it in an outage.
 
-## Quickstart
+## Install
+
+Install the [GitHub release](https://github.com/peakoshi/sqlite-backup-drill/releases/tag/v0.1.0) on Node.js 24 or later. Replace `inventory.db` with the path to an existing SQLite database.
+
+```sh
+npm install --global https://github.com/peakoshi/sqlite-backup-drill/releases/download/v0.1.0/peakoshi-sqlite-backup-drill-0.1.0.tgz
+sqlite-backup-drill backup inventory.db --out backups
+sqlite-backup-drill drill --backup-dir backups --json
+```
+
+## Try a sample database
 
 From a local checkout, create a small synthetic inventory database and take an atomic snapshot:
 

@@ -39,7 +39,7 @@ NODE
 node bin/sqlite-backup-drill.mjs backup inventory.db --out backups
 ```
 
-Create a companion archive (this example uses `tar` to make the fixture):
+Create a companion archive with `tar`. If you use Python's `tarfile.open`, set `format=tarfile.USTAR_FORMAT` because the default PAX headers are unsupported.
 
 ```sh
 mkdir -p companion
@@ -77,6 +77,8 @@ sqlite-backup-drill drill --backup-dir <directory> [--rules <file>] [--json]
 `backup` uses SQLite's `VACUUM INTO` on a read-only connection. It writes a uniquely named `.sqlite` file and publishes it by atomic rename after the write completes. Committed WAL data is included.
 
 `drill` copies a standalone snapshot into fresh scratch space and removes the scratch directory when it finishes. A snapshot beside a `-wal` or `-journal` file fails the drill. With `--backup-dir`, the newest regular `.db`, `.sqlite`, or `.sqlite3` file wins by filesystem modification time. Ties go to the lexically last filename. A corrupt newest snapshot fails the drill even if older copies are healthy.
+
+Keep backups in a directory separate from the live database. If the live file is newer, `--backup-dir` can select it and return a passing result without checking a backup. To test a particular snapshot, pass its path directly to `drill`.
 
 ## Rules
 
